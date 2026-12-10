@@ -1,0 +1,4 @@
+Git push history is intentionally not fabricated.
+After creating the public GitHub repository and pushing the initial commit, run:
+  ./scripts/record_git_history.sh git_push_history.txt
+Then commit and push the generated record.

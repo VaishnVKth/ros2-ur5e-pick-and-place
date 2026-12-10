@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot name="ur5e_assessment_model">
+  <link name="base_link"/><link name="shoulder_link"/><link name="upper_arm_link"/><link name="forearm_link"/><link name="wrist_1_link"/><link name="wrist_2_link"/><link name="wrist_3_link"/><link name="tool0"/>
+  <joint name="shoulder_pan_joint" type="revolute"><parent link="base_link"/><child link="shoulder_link"/><origin xyz="0 0 0.1625"/><axis xyz="0 0 1"/><limit lower="-6.283" upper="6.283" effort="150" velocity="3.14"/></joint>
+  <joint name="shoulder_lift_joint" type="revolute"><parent link="shoulder_link"/><child link="upper_arm_link"/><origin xyz="0 0 0"/><axis xyz="0 1 0"/><limit lower="-6.283" upper="6.283" effort="150" velocity="3.14"/></joint>
+  <joint name="elbow_joint" type="revolute"><parent link="upper_arm_link"/><child link="forearm_link"/><origin xyz="-0.425 0 0"/><axis xyz="0 1 0"/><limit lower="-6.283" upper="6.283" effort="150" velocity="3.14"/></joint>
+  <joint name="wrist_1_joint" type="revolute"><parent link="forearm_link"/><child link="wrist_1_link"/><origin xyz="-0.3922 0 0.1333"/><axis xyz="0 1 0"/><limit lower="-6.283" upper="6.283" effort="28" velocity="6.28"/></joint>
+  <joint name="wrist_2_joint" type="revolute"><parent link="wrist_1_link"/><child link="wrist_2_link"/><origin xyz="0 0 0.0997"/><axis xyz="0 0 1"/><limit lower="-6.283" upper="6.283" effort="28" velocity="6.28"/></joint>
+  <joint name="wrist_3_joint" type="revolute"><parent link="wrist_2_link"/><child link="wrist_3_link"/><origin xyz="0 0 0.0996"/><axis xyz="0 1 0"/><limit lower="-6.283" upper="6.283" effort="28" velocity="6.28"/></joint>
+  <joint name="flange-tool0" type="fixed"><parent link="wrist_3_link"/><child link="tool0"/><origin xyz="0 0 0.1"/></joint>
+</robot>
